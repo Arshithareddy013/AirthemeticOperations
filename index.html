@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arithmetic Operations</title>
+    <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+    <section>
+        <div class="panel">
+            <h1>Arithmetic Operations</h1>
+            <label class="caption">Enter Number 1</label>
+            <input type="number" id="N1" />
+            <label class="caption">Enter Number 2</label>
+            <input type="number" id="N2" />
+            <div class="operators">
+                <button onclick="calculate(1)">+</button>
+                <button onclick="calculate(2)">-</button>
+                <button onclick="calculate(3)">*</button>
+                <button onclick="calculate(4)">/</button>
+                <button onclick="calculate(5)">%</button>
+                <button onclick="calculate(6)">^</button>
+            </div>
+            <label class="result" id="result">Result = </label>
+        </div>
+    </section>
+
+    <script>
+        function calculate(option) {
+            N1.style.border = "";
+            N2.style.border = "";
+
+            if (isNaN(parseFloat(N1.value))) {
+                result.innerHTML = "<span style='color:red'>Enter the value of N1</span>";
+                N1.style.border = "1px solid red";
+                N1.focus();
+                return;
+            }
+            if (isNaN(parseFloat(N2.value))) {
+                result.innerHTML = "<span style='color:red'>Enter the value of N2</span>";
+                N2.style.border = "1px solid red";
+                N2.focus();
+                return;
+            }
+
+            let res;
+            const n1 = parseFloat(N1.value);
+            const n2 = parseFloat(N2.value);
+
+            switch(option) {
+                case 1: res = n1 + n2; break;
+                case 2: res = n1 - n2; break;
+                case 3: res = n1 * n2; break;
+                case 4: res = n1 / n2; break;
+                case 5: res = n1 % n2; break;
+                case 6: res = n1 ** n2; break; // ✅ exponentiation
+                default: res = "Invalid Operation";
+            }
+
+            result.innerHTML = "Result = " + res;
+        }
+    </script>
+</body>
+</html>
